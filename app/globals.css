@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Architectural Light Surfaces */
+  --surface-white: #FFFFFF;
+  --surface-alabaster: #F7F8FA;
+  --surface-subtle: #EEF1F6;
+  --border-hairline: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Light Mode Ink (WCAG 2.2 AA/AAA + APCA W3 Verified) */
+  --ink-primary: #0B0F17;
+  --ink-secondary: #3F4756;
+  --ink-muted: #5A6475;
+
+  /* Brand & Financial Semantics */
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-hover: #1E40AF;
+  --accent-cobalt-tint: #EFF6FF;
+  --accent-emerald: #047857;
+  --accent-emerald-dark: #065F46;
+  --accent-emerald-tint: #ECFDF5;
+
+  /* Okabe-Ito Colorblind-Safe Financial Deltas */
+  --delta-pos-blue: #005EA2;
+  --delta-pos-teal: #007257;
+  --delta-neg-vermillion: #B53E00;
+  --delta-neg-tint: #FFF3EB;
+  --delta-warn-amber: #8F5600;
+  --delta-warn-tint: #FEF7E6;
+
+  /* Precision Dark Console & Virtual Card Tokens (15% Accent Zones) */
+  --dark-canvas: #090B0E;
+  --dark-surface: #111622;
+  --dark-border: rgba(255, 255, 255, 0.12);
+  --dark-ink-primary: #F8FAFC;
+  --dark-ink-secondary: #CBD5E1;
+  --dark-ink-muted: #A6B5C9;
+  --dark-mint: #34D399;
+  --dark-delta-pos: #7DD3FC;
+  --dark-delta-neg: #FDBA74;
+
+  /* Structural Grid, Radius, Elevation & Motion */
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --shadow-hairline: 0 1px 2px rgba(11, 15, 23, 0.04);
+  --shadow-popover: 0 12px 32px -8px rgba(11, 15, 23, 0.10), 0 0 0 1px #E2E8F0;
+  --ease-kinetic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-public-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-white);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--surface-white);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+.font-ledger {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1, "zero" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Brushed Titanium 3D Corporate Card (GPU-composited, zero WebGL overhead) */
+.card-3d-stage {
+  perspective: 1000px;
+}
+
+.card-3d-surface {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 180ms var(--ease-kinetic), filter 220ms var(--ease-kinetic);
+  will-change: transform;
+  background-image:
+    radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 30%),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.03) 42%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #1b2232 0%, #0d111a 52%, #181f2f 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-3d-surface {
+    transform: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom architectural range slider styling */
+input[type="range"].ledger-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #CBD5E1;
+  outline: none;
+}
+
+input[type="range"].ledger-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1D4ED8;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(11, 15, 23, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].ledger-range-dark {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+input[type="range"].ledger-range-dark::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #34D399;
+  border: 2px solid #090B0E;
+  box-shadow: 0 1px 6px rgba(52, 211, 153, 0.35);
+  cursor: pointer;
+}
+
+/* Clean Board-Ready Print Stylesheet for Case Studies & KYB Dossier */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0B0F17 !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

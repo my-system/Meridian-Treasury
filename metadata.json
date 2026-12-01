@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Treasury",
+  "description": "Institutional multi-currency business treasury, transparent cross-border FX execution, and programmable corporate spend platform for global and APAC/SEA enterprises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
